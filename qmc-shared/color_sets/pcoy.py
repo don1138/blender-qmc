@@ -244,6 +244,14 @@ class PMS2026(bpy.types.Operator):
         set_base_color(0xf0efeb, self.bl_label)
         return {'FINISHED'}
 
+class PMS2027(bpy.types.Operator):
+    """Pantone 14-4812"""
+    bl_label = "Aqua Splash"
+    bl_idname = 'color.pms_2027'
+    def execute(self, context):
+        set_base_color(0x85CED1, self.bl_label)
+        return {'FINISHED'}
+
 # EXTRAS & APOCRYPHA
 
 class PMSPrince(bpy.types.Operator):
@@ -640,6 +648,7 @@ class PMSPanel2020(bpy.types.Panel):
         scol.label(text="2024")
         scol.label(text="2025")
         scol.label(text="2026")
+        scol.label(text="2027")
 
         scol = srow.column(align=True)
         scol.scale_y = 1.25
@@ -651,6 +660,7 @@ class PMSPanel2020(bpy.types.Panel):
         scol.label(text="", icon_value=g.c_icons["pcoy_2024"].icon_id)
         scol.label(text="", icon_value=g.c_icons["pcoy_2025"].icon_id)
         scol.label(text="", icon_value=g.c_icons["pcoy_2026"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["pcoy_2027"].icon_id)
 
         scol = srow.column(align=True)
         scol.scale_y = 1.25
@@ -663,6 +673,7 @@ class PMSPanel2020(bpy.types.Panel):
         scol.operator("color.pms_2024", text="Peach Fuzz")
         scol.operator("color.pms_2025", text="Mocha Mousse")
         scol.operator("color.pms_2026", text="Cloud Dancer")
+        scol.operator("color.pms_2027", text="Aqua Splash")
 
 
 # SS2022 NY PANEL
@@ -829,6 +840,7 @@ array_pcoy = [
     PMS2024,
     PMS2025,
     PMS2026,
+    PMS2027,
     PMSPrince,
     PMSConan,
     PMSBCoral,
