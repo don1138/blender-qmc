@@ -215,9 +215,9 @@ class QMCPanel(bpy.types.Panel):
         scol.label(text="Set Viewport Color")
         scol.label(text="Set World Background")
 
-        wiki_row = layout.row()
-        wiki_row.alignment = 'LEFT'
-        wiki_row.operator("wm.url_open", text="Wiki", icon='URL').url = "https://github.com/don1138/blender-qmc/wiki"
+        scol.operator(
+            "wm.url_open", text="Wiki", icon='URL',
+        ).url = "https://github.com/don1138/blender-qmc/wiki"
 
 
 class QMC_OT_CLEAR_SEARCH(bpy.types.Operator):
