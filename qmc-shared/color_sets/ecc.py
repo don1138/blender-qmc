@@ -4,6 +4,7 @@ import bpy
 
 from .globals import *
 from .color_functions import *
+from .f58 import array_f58
 
 # ECC OPERATORS
 
@@ -1144,11 +1145,44 @@ class Porsche_Viper_Green(bpy.types.Operator):
         return {'FINISHED'}
 
 
-# ECC PANEL
+class BMW_Sienabraun_Metallic(bpy.types.Operator):
+    """BMW 528, 1975"""
+    bl_label = "Sienabraun Metallic"
+    bl_idname = 'color.bmw_sienabraun_metallic'
+    def execute(self, context):
+        set_base_color(0x9B7C5F, self.bl_label)
+        return {'FINISHED'}
+
+class BMW_Kaschmir_Metallic(bpy.types.Operator):
+    """BMW 633CSi, 1979"""
+    bl_label = "Kaschmir Metallic"
+    bl_idname = 'color.bmw_kaschmir_metallic'
+    def execute(self, context):
+        set_base_color(0x9C8636, self.bl_label)
+        return {'FINISHED'}
+
+class BMW_Inka(bpy.types.Operator):
+    """BMW 525, 1976"""
+    bl_label = "Inka"
+    bl_idname = 'color.bmw_inka'
+    def execute(self, context):
+        set_base_color(0xB94E28, self.bl_label)
+        return {'FINISHED'}
+
+class BMW_Mintgrun(bpy.types.Operator):
+    """BMW 5 Series, 1975"""
+    bl_label = "Mintgrün"
+    bl_idname = 'color.bmw_mintgrun'
+    def execute(self, context):
+        set_base_color(0x72B637, self.bl_label)
+        return {'FINISHED'}
+
+
+# CAR COLORS PANELS
 
 class ECCPanel(bpy.types.Panel):
     bl_idname = "ECC_PT_Panel"
-    bl_label = "Exotic Car Colors"
+    bl_label = "Car Colors"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
@@ -1185,6 +1219,34 @@ class AUDIPanel(bpy.types.Panel):
         scol.scale_y = 1.25
         scol.scale_x = 3.0
         scol.operator("color.audi_nardo_grey", text="Nardo Grey")
+
+class BMWPanel(bpy.types.Panel):
+    bl_idname = "BMW_PT_Panel"
+    bl_label = "    BMW"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Quick Tools"
+    bl_parent_id = 'ECC_PT_Panel'
+    bl_options = {'DEFAULT_CLOSED'}
+    finder_subcollection = True
+
+    def draw(self, context):
+        srow = self.layout.row()
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.label(text="", icon_value=g.c_icons["bmw_inka"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["bmw_sienabraun_metallic"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["bmw_kaschmir_metallic"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["bmw_mintgrun"].icon_id)
+
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.scale_x = 3.0
+        scol.operator("color.bmw_inka", text="Inka")
+        scol.operator("color.bmw_sienabraun_metallic", text="Sienabraun Metallic")
+        scol.operator("color.bmw_kaschmir_metallic", text="Kaschmir Metallic")
+        scol.operator("color.bmw_mintgrun", text="Mintgrün")
+
 
 class FERRARIPanel(bpy.types.Panel):
     bl_idname = "FERRARI_PT_Panel"
@@ -1573,11 +1635,17 @@ class PORSCHEPanel(bpy.types.Panel):
 array_ecc = [
     ECCPanel,
     AUDIPanel,
+    BMWPanel,
     FERRARIPanel,
+    *array_f58,
     LAMBORGHINIPanel,
     MCLARENPanel,
     PORSCHEPanel,
     Audi_Nardo_Grey,
+    BMW_Inka,
+    BMW_Sienabraun_Metallic,
+    BMW_Kaschmir_Metallic,
+    BMW_Mintgrun,
     Ferrari_Argento_Nurburgring,
     Ferrari_Bianco_Avorio,
     Ferrari_Bianco_Avus,

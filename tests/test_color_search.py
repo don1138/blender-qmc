@@ -173,18 +173,31 @@ class GeneratedIndexTests(unittest.TestCase):
     def test_generated_indexes_have_expected_active_counts(self):
         public = load_index(PROJECT_ROOT / "qmc-shared" / "color_index.py")
         plus = load_index(PROJECT_ROOT / "qmc-plus" / "color_index_plus.py")
-        self.assertEqual(len(public), 2051)
+        self.assertEqual(len(public), 2116)
         self.assertEqual(len(plus), 14)
         self.assertEqual(
             sum(item["collection_key"] == "qmc:qmc_select" for item in public),
-            56,
+            66,
         )
         self.assertTrue(
             all(item["collection_key"] == "qmc_plus:ds" for item in plus)
         )
         combined = public + plus
-        self.assertEqual(len({item["id"] for item in combined}), 2065)
+        self.assertEqual(len({item["id"] for item in combined}), 2130)
         self.assertTrue(all(item["collection_key"].startswith(f'{item["source"]}:') for item in combined))
+
+    def test_ford_remains_searchable_in_car_colors(self):
+        public = load_index(PROJECT_ROOT / "qmc-shared" / "color_index.py")
+        page = color_search.find_colors(public, query="Ford 1958", collections={"qmc:ecc"})
+        self.assertEqual(page.total, 13)
+        self.assertTrue(all(item["subcollection"] == "Ford 1958" for item in page.items))
+
+    def test_behr_selection_is_searchable_by_paint_code(self):
+        public = load_index(PROJECT_ROOT / "qmc-shared" / "color_index.py")
+        page = color_search.find_colors(public, query="T27-01", collections={"qmc:paint_coty"})
+        self.assertEqual(page.total, 1)
+        self.assertEqual(page.items[0]["label"], "Behr 2027 – Grounded")
+        self.assertEqual(page.items[0]["subcollection"], "Behr")
 
 
 if __name__ == "__main__":

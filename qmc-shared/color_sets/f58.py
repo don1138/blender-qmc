@@ -115,12 +115,13 @@ class F58TSilvetoneBlue(bpy.types.Operator):
 
 class F58Panel(bpy.types.Panel):
     bl_idname = "F58_PT_Panel"
-    bl_label = "Ford 1958"
+    bl_label = "    Ford 1958"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
-    bl_parent_id = 'QMC_PT_Panel'
+    bl_parent_id = 'ECC_PT_Panel'
     bl_options = {'DEFAULT_CLOSED'}
+    finder_subcollection = True
 
     def draw(self, context):
         g.c_icons

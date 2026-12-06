@@ -455,146 +455,355 @@ class TRUE_BLACK(bpy.types.Operator):
         set_base_color(0x16161D, self.bl_label)
         return {'FINISHED'}
 
+class CAPUT_MORTUUM(bpy.types.Operator):
+    """Caput Mortuum"""
+    bl_label = "Caput Mortuum"
+    bl_idname = 'color.caput_mortuum'
+    def execute(self, context):
+        set_base_color(0x592720, self.bl_label)
+        return {'FINISHED'}
 
-# QMC SELECT PANEL
+class EGYPTIAN_BLUE(bpy.types.Operator):
+    """Egyptian Blue"""
+    bl_label = "Egyptian Blue"
+    bl_idname = 'color.egyptian_blue'
+    def execute(self, context):
+        set_base_color(0x1034A6, self.bl_label)
+        return {'FINISHED'}
+
+class HAN_BLUE(bpy.types.Operator):
+    """Han Blue"""
+    bl_label = "Han Blue"
+    bl_idname = 'color.han_blue'
+    def execute(self, context):
+        set_base_color(0x446CCF, self.bl_label)
+        return {'FINISHED'}
+
+class HAN_PURPLE(bpy.types.Operator):
+    """Han Purple"""
+    bl_label = "Han Purple"
+    bl_idname = 'color.han_purple'
+    def execute(self, context):
+        set_base_color(0x5218FA, self.bl_label)
+        return {'FINISHED'}
+
+class INDIAN_YELLOW(bpy.types.Operator):
+    """Indian Yellow"""
+    bl_label = "Indian Yellow"
+    bl_idname = 'color.indian_yellow'
+    def execute(self, context):
+        set_base_color(0xE3A857, self.bl_label)
+        return {'FINISHED'}
+
+class MAUVEINE(bpy.types.Operator):
+    """Mauveine"""
+    bl_label = "Mauveine"
+    bl_idname = 'color.mauveine'
+    def execute(self, context):
+        set_base_color(0x8D029B, self.bl_label)
+        return {'FINISHED'}
+
+class MAYA_BLUE(bpy.types.Operator):
+    """Maya Blue"""
+    bl_label = "Maya Blue"
+    bl_idname = 'color.maya_blue'
+    def execute(self, context):
+        set_base_color(0x73C2FB, self.bl_label)
+        return {'FINISHED'}
+
+class PRUSSIAN_BLUE(bpy.types.Operator):
+    """Prussian Blue"""
+    bl_label = "Prussian Blue"
+    bl_idname = 'color.prussian_blue'
+    def execute(self, context):
+        set_base_color(0x003153, self.bl_label)
+        return {'FINISHED'}
+
+class TYRIAN_PURPLE(bpy.types.Operator):
+    """Tyrian Purple"""
+    bl_label = "Tyrian Purple"
+    bl_idname = 'color.tyrian_purple'
+    def execute(self, context):
+        set_base_color(0x66023C, self.bl_label)
+        return {'FINISHED'}
+
+class OPAQUE_COUCHE(bpy.types.Operator):
+    """Opaque Couché"""
+    bl_label = "Opaque Couché"
+    bl_idname = 'color.opaque_couche'
+    def execute(self, context):
+        set_base_color(0x4A412A, self.bl_label)
+        return {'FINISHED'}
+
+# QMC SELECT PANELS
 
 class QMCSelectPanel(bpy.types.Panel):
     bl_idname = "QMC_SELECT_PT_Panel"
     bl_label = "QMC Select"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "MAT"
+    bl_category = "Quick Tools"
     bl_parent_id = 'QMC_PT_Panel'
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, context):
-        g.c_icons
-        layout = self.layout
+        pass
 
-        srow = layout.row()
+class QMCSelectGeneralPanel(bpy.types.Panel):
+    bl_idname = "QMC_SELECT_GENERAL_PT_Panel"
+    bl_label = "General"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Quick Tools"
+    bl_parent_id = 'QMC_SELECT_PT_Panel'
+    bl_options = {'DEFAULT_CLOSED'}
+    finder_subcollection = True
+
+    def draw(self, context):
+        srow = self.layout.row()
         scol = srow.column(align=True)
         scol.scale_y = 1.25
-        scol.label(text="", icon_value=g.c_icons["international_orange_engineering"].icon_id)
         scol.label(text="", icon_value=g.c_icons["scarlet"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["vermilion"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["elephants_breath"].icon_id)
         scol.label(text="", icon_value=g.c_icons["bears_ear"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["international_orange_aerospace"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["persimmon"].icon_id)
         scol.label(text="", icon_value=g.c_icons["persian_orange"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["buff"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["gamboge"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["cosmic_latte"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["amber"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["saffron"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["lost_lamb"].icon_id)
         scol.label(text="", icon_value=g.c_icons["finally_healing"].icon_id)
         scol.label(text="", icon_value=g.c_icons["chou"].icon_id)
         scol.label(text="", icon_value=g.c_icons["serpent_green"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["aldehyde_green"].icon_id)
         scol.label(text="", icon_value=g.c_icons["celadon"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["feldgrau"].icon_id)
         scol.label(text="", icon_value=g.c_icons["gaslight_green"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["cosmic_spectrum_green"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["phthalo_green"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["viridian"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["olo"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["marrs_green"].icon_id)
         scol.label(text="", icon_value=g.c_icons["cerulean"].icon_id)
         scol.label(text="", icon_value=g.c_icons["cerulean_green"].icon_id)
         scol.label(text="", icon_value=g.c_icons["glaucous"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["yinmn_blue"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["klein_blue"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["cerulean_blue"].icon_id)
         scol.label(text="", icon_value=g.c_icons["pigeon_blue"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["phthalo_blue"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["deeply_uncomfortable"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["cerise"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["crimson"].icon_id)
+
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.scale_x = 3.0
+        scol.operator("color.scarlet", text="Scarlet")
+        scol.operator("color.bears_ear", text="Bear’s Ear")
+        scol.operator("color.persian_orange", text="Persian Orange")
+        scol.operator("color.finally_healing", text="Finally Healing")
+        scol.operator("color.chou", text="Chou")
+        scol.operator("color.serpent_green", text="Serpent Green")
+        scol.operator("color.celadon", text="Celadon")
+        scol.operator("color.gaslight_green", text="Gaslight Green")
+        scol.operator("color.cerulean", text="Cerulean")
+        scol.operator("color.cerulean_green", text="Cerulean Green")
+        scol.operator("color.glaucous", text="Glaucous")
+        scol.operator("color.pigeon_blue", text="Pigeon Blue")
+        scol.operator("color.deeply_uncomfortable", text="Deeply Uncomfortable")
+        scol.operator("color.cerise", text="Cerise")
+        scol.operator("color.crimson", text="Crimson")
+
+class QMCSelectNeutralsPanel(bpy.types.Panel):
+    bl_idname = "QMC_SELECT_NEUTRALS_PT_Panel"
+    bl_label = "Neutrals"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Quick Tools"
+    bl_parent_id = 'QMC_SELECT_PT_Panel'
+    bl_options = {'DEFAULT_CLOSED'}
+    finder_subcollection = True
+
+    def draw(self, context):
+        srow = self.layout.row()
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.label(text="", icon_value=g.c_icons["true_white"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["real_white"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["lost_lamb"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["elephants_breath"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["settled_grief"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["real_black"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["safety_black"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["true_black"].icon_id)
+
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.scale_x = 3.0
+        scol.operator("color.true_white", text="True White")
+        scol.operator("color.real_white", text="Real White")
+        scol.operator("color.lost_lamb", text="Lost Lamb")
+        scol.operator("color.elephants_breath", text="Elephant’s Breath")
+        scol.operator("color.settled_grief", text="Settled Grief")
+        scol.operator("color.real_black", text="Real Black")
+        scol.operator("color.safety_black", text="Safety Black")
+        scol.operator("color.true_black", text="True Black (Eigengrau)")
+
+class QMCSelectColorsFromNaturePanel(bpy.types.Panel):
+    bl_idname = "QMC_SELECT_COLORS_FROM_NATURE_PT_Panel"
+    bl_label = "Colors from Nature"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Quick Tools"
+    bl_parent_id = 'QMC_SELECT_PT_Panel'
+    bl_options = {'DEFAULT_CLOSED'}
+    finder_subcollection = True
+
+    def draw(self, context):
+        srow = self.layout.row()
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.label(text="", icon_value=g.c_icons["persimmon"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["buff"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["amber"].icon_id)
         scol.label(text="", icon_value=g.c_icons["lavender"].icon_id)
         scol.label(text="", icon_value=g.c_icons["periwinkle"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["ultramarine"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["indigo"].icon_id)
         scol.label(text="", icon_value=g.c_icons["amethyst"].icon_id)
         scol.label(text="", icon_value=g.c_icons["lavender_floral"].icon_id)
         scol.label(text="", icon_value=g.c_icons["wisteria"].icon_id)
         scol.label(text="", icon_value=g.c_icons["heliotrope"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["deeply_uncomfortable"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["cerise"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["mountbatten_pink"].icon_id)
         scol.label(text="", icon_value=g.c_icons["aubergine"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["baker_miller_pink"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["crimson"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["alizarin_crimson"].icon_id)
         scol.label(text="", icon_value=g.c_icons["pigeons_blood"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["settled_grief"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["real_black"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["real_white"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["true_black"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["true_white"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["safety_black"].icon_id)
+
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.scale_x = 3.0
+        scol.operator("color.persimmon", text="Persimmon")
+        scol.operator("color.buff", text="Buff")
+        scol.operator("color.amber", text="Amber")
+        scol.operator("color.lavender", text="Lavender")
+        scol.operator("color.periwinkle", text="Periwinkle")
+        scol.operator("color.amethyst", text="Amethyst")
+        scol.operator("color.lavender_floral", text="Lavender Floral")
+        scol.operator("color.wisteria", text="Wisteria")
+        scol.operator("color.heliotrope", text="Heliotrope")
+        scol.operator("color.aubergine", text="Aubergine")
+        scol.operator("color.pigeons_blood", text="Pigeon’s Blood")
+
+class QMCSelectFunctionalColorsPanel(bpy.types.Panel):
+    bl_idname = "QMC_SELECT_FUNCTIONAL_COLORS_PT_Panel"
+    bl_label = "Functional Colors"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Quick Tools"
+    bl_parent_id = 'QMC_SELECT_PT_Panel'
+    bl_options = {'DEFAULT_CLOSED'}
+    finder_subcollection = True
+
+    def draw(self, context):
+        srow = self.layout.row()
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.label(text="", icon_value=g.c_icons["international_orange_engineering"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["international_orange_aerospace"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["opaque_couche"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["feldgrau"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["mountbatten_pink"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["baker_miller_pink"].icon_id)
 
         scol = srow.column(align=True)
         scol.scale_y = 1.25
         scol.scale_x = 3.0
         scol.operator("color.international_orange_engineering", text="International Orange Engineering")
-        scol.operator("color.scarlet", text="Scarlet")
-        scol.operator("color.vermilion", text="Vermilion")
-        scol.operator("color.elephants_breath", text="Elephant’s Breath")
-        scol.operator("color.bears_ear", text="Bear’s Ear")
         scol.operator("color.international_orange_aerospace", text="International Orange Aerospace")
-        scol.operator("color.persimmon", text="Persimmon")
-        scol.operator("color.persian_orange", text="Persian Orange")
-        scol.operator("color.buff", text="Buff")
-        scol.operator("color.gamboge", text="Gamboge")
-        scol.operator("color.cosmic_latte", text="Cosmic Latte")
-        scol.operator("color.amber", text="Amber")
-        scol.operator("color.saffron", text="Saffron")
-        scol.operator("color.lost_lamb", text="Lost Lamb")
-        scol.operator("color.finally_healing", text="Finally Healing")
-        scol.operator("color.chou", text="Chou")
-        scol.operator("color.serpent_green", text="Serpent Green")
-        scol.operator("color.aldehyde_green", text="Aldehyde Green (Emeraldine)")
-        scol.operator("color.celadon", text="Celadon")
+        scol.operator("color.opaque_couche", text="Opaque Couché")
         scol.operator("color.feldgrau", text="Feldgrau")
-        scol.operator("color.gaslight_green", text="Gaslight Green")
-        scol.operator("color.cosmic_spectrum_green", text="Cosmic Spectrum Green")
+        scol.operator("color.mountbatten_pink", text="Mountbatten Pink")
+        scol.operator("color.baker_miller_pink", text="Baker-Miller Pink")
+
+class QMCSelectPigmentsDyesPanel(bpy.types.Panel):
+    bl_idname = "QMC_SELECT_PIGMENTS_DYES_PT_Panel"
+    bl_label = "Pigments & Dyes"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Quick Tools"
+    bl_parent_id = 'QMC_SELECT_PT_Panel'
+    bl_options = {'DEFAULT_CLOSED'}
+    finder_subcollection = True
+
+    def draw(self, context):
+        srow = self.layout.row()
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.label(text="", icon_value=g.c_icons["caput_mortuum"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["vermilion"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["indian_yellow"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["gamboge"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["saffron"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["aldehyde_green"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["phthalo_green"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["viridian"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["prussian_blue"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["maya_blue"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["yinmn_blue"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["han_blue"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["klein_blue"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["cerulean_blue"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["egyptian_blue"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["phthalo_blue"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["ultramarine"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["indigo"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["han_purple"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["mauveine"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["tyrian_purple"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["alizarin_crimson"].icon_id)
+
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.scale_x = 3.0
+        scol.operator("color.caput_mortuum", text="Caput Mortuum")
+        scol.operator("color.vermilion", text="Vermilion")
+        scol.operator("color.indian_yellow", text="Indian Yellow")
+        scol.operator("color.gamboge", text="Gamboge")
+        scol.operator("color.saffron", text="Saffron")
+        scol.operator("color.aldehyde_green", text="Aldehyde Green (Emeraldine)")
         scol.operator("color.phthalo_green", text="Phthalo Green")
         scol.operator("color.viridian", text="Viridian")
-        scol.operator("color.olo", text="Olo")
-        scol.operator("color.marrs_green", text="Marrs Green")
-        scol.operator("color.cerulean", text="Cerulean")
-        scol.operator("color.cerulean_green", text="Cerulean Green")
-        scol.operator("color.glaucous", text="Glaucous")
+        scol.operator("color.prussian_blue", text="Prussian Blue")
+        scol.operator("color.maya_blue", text="Maya Blue")
         scol.operator("color.yinmn_blue", text="YInMn Blue")
+        scol.operator("color.han_blue", text="Han Blue")
         scol.operator("color.klein_blue", text="Klein Blue")
         scol.operator("color.cerulean_blue", text="Cerulean Blue")
-        scol.operator("color.pigeon_blue", text="Pigeon Blue")
+        scol.operator("color.egyptian_blue", text="Egyptian Blue")
         scol.operator("color.phthalo_blue", text="Phthalo Blue")
-        scol.operator("color.lavender", text="Lavender")
-        scol.operator("color.periwinkle", text="Periwinkle")
         scol.operator("color.ultramarine", text="Ultramarine")
         scol.operator("color.indigo", text="Indigo")
-        scol.operator("color.amethyst", text="Amethyst")
-        scol.operator("color.lavender_floral", text="Lavender Floral")
-        scol.operator("color.wisteria", text="Wisteria")
-        scol.operator("color.heliotrope", text="Heliotrope")
-        scol.operator("color.deeply_uncomfortable", text="Deeply Uncomfortable")
-        scol.operator("color.cerise", text="Cerise")
-        scol.operator("color.mountbatten_pink", text="Mountbatten Pink")
-        scol.operator("color.aubergine", text="Aubergine")
-        scol.operator("color.baker_miller_pink", text="Baker-Miller Pink")
-        scol.operator("color.crimson", text="Crimson")
+        scol.operator("color.han_purple", text="Han Purple")
+        scol.operator("color.mauveine", text="Mauveine")
+        scol.operator("color.tyrian_purple", text="Tyrian Purple")
         scol.operator("color.alizarin_crimson", text="Alizarin Crimson")
-        scol.operator("color.pigeons_blood", text="Pigeon’s Blood")
-        scol.operator("color.settled_grief", text="Settled Grief")
-        scol.operator("color.real_black", text="Real Black")
-        scol.operator("color.real_white", text="Real White")
-        scol.operator("color.true_black", text="True Black (Eigengrau)")
-        scol.operator("color.true_white", text="True White")
-        scol.operator("color.safety_black", text="Safety Black")
 
+class QMCSelectResearchDiscoveryPanel(bpy.types.Panel):
+    bl_idname = "QMC_SELECT_RESEARCH_DISCOVERY_PT_Panel"
+    bl_label = "Research & Discovery"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Quick Tools"
+    bl_parent_id = 'QMC_SELECT_PT_Panel'
+    bl_options = {'DEFAULT_CLOSED'}
+    finder_subcollection = True
+
+    def draw(self, context):
+        srow = self.layout.row()
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.label(text="", icon_value=g.c_icons["cosmic_latte"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["cosmic_spectrum_green"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["olo"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["marrs_green"].icon_id)
+
+        scol = srow.column(align=True)
+        scol.scale_y = 1.25
+        scol.scale_x = 3.0
+        scol.operator("color.cosmic_latte", text="Cosmic Latte")
+        scol.operator("color.cosmic_spectrum_green", text="Cosmic Spectrum Green")
+        scol.operator("color.olo", text="Olo")
+        scol.operator("color.marrs_green", text="Marrs Green")
 
 # QMC SELECT CLASSES
 array_qmc_select = [
     QMCSelectPanel,
+    QMCSelectGeneralPanel,
+    QMCSelectNeutralsPanel,
+    QMCSelectColorsFromNaturePanel,
+    QMCSelectFunctionalColorsPanel,
+    QMCSelectPigmentsDyesPanel,
+    QMCSelectResearchDiscoveryPanel,
     INTERNATIONAL_ORANGE_ENGINEERING,
     SCARLET,
     VERMILION,
@@ -646,9 +855,19 @@ array_qmc_select = [
     ALIZARIN_CRIMSON,
     PIGEONS_BLOOD,
     SETTLED_GRIEF,
+    SAFETY_BLACK,
     REAL_BLACK,
+    TRUE_WHITE,
     REAL_WHITE,
     TRUE_BLACK,
-    TRUE_WHITE,
-    SAFETY_BLACK,
+    CAPUT_MORTUUM,
+    EGYPTIAN_BLUE,
+    HAN_BLUE,
+    HAN_PURPLE,
+    INDIAN_YELLOW,
+    MAUVEINE,
+    MAYA_BLUE,
+    PRUSSIAN_BLUE,
+    TYRIAN_PURPLE,
+    OPAQUE_COUCHE,
 ]

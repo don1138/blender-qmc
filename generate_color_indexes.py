@@ -22,6 +22,12 @@ class IndexSource:
     output: Path
 
 
+@dataclass(frozen=True)
+class Collection:
+    identifier: str
+    name: str
+
+
 INDEX_SOURCES = (
     IndexSource(
         source_id="qmc",
@@ -116,25 +122,47 @@ def registered_class_names(tree: ast.Module) -> set[str]:
     return names
 
 
-def collection_name(tree: ast.Module, source_path: Path) -> str | None:
-    labels = []
+def collection_panels(tree: ast.Module):
     for node in tree.body:
-        if not isinstance(node, ast.ClassDef) or not inherits_blender_type(node, "Panel"):
-            continue
-        if assignment_value(node, "bl_parent_id") == "QMC_PT_Panel":
+        if isinstance(node, ast.ClassDef) and inherits_blender_type(node, "Panel"):
+            yield node
+
+
+def top_level_collections(trees: dict[Path, ast.Module]) -> dict[str, Collection]:
+    collections = {}
+    for path, tree in trees.items():
+        for node in collection_panels(tree):
+            if assignment_value(node, "bl_parent_id") != "QMC_PT_Panel":
+                continue
+            panel_id = assignment_value(node, "bl_idname")
             label = assignment_value(node, "bl_label")
-            if isinstance(label, str):
-                labels.append(label.strip())
-    if len(labels) > 1:
-        raise ValueError(f"{source_path} defines multiple top-level collection panels.")
-    return labels[0] if labels else None
+            if isinstance(panel_id, str) and isinstance(label, str):
+                collections[panel_id] = Collection(path.stem, label.strip())
+    return collections
 
 
-def panel_icon_map(tree: ast.Module, source_path: Path) -> dict[str, str]:
-    mapping: dict[str, str] = {}
-    for node in tree.body:
-        if not isinstance(node, ast.ClassDef) or not inherits_blender_type(node, "Panel"):
-            continue
+def collection_for_module(
+    tree: ast.Module, source_path: Path, roots: dict[str, Collection]
+) -> Collection | None:
+    # A palette can live in the same module as its parent or in its own module.
+    collections = {
+        roots[panel_id]
+        for node in collection_panels(tree)
+        for attribute in ("bl_idname", "bl_parent_id")
+        if isinstance(panel_id := assignment_value(node, attribute), str) and panel_id in roots
+    }
+    if len(collections) > 1:
+        raise ValueError(f"{source_path} belongs to multiple top-level collections.")
+    return next(iter(collections), None)
+
+
+def panel_color_map(tree: ast.Module, source_path: Path) -> dict[str, tuple[str, str]]:
+    mapping: dict[str, tuple[str, str]] = {}
+    for node in collection_panels(tree):
+        label = assignment_value(node, "bl_label")
+        subcollection = ""
+        if assignment_value(node, "finder_subcollection") and isinstance(label, str):
+            subcollection = label.strip()
         for statement in node.body:
             if not isinstance(statement, ast.FunctionDef) or statement.name != "draw":
                 continue
@@ -168,17 +196,18 @@ def panel_icon_map(tree: ast.Module, source_path: Path) -> dict[str, str]:
                     f"but {len(operator_ids)} color buttons."
                 )
             for operator_id, icon_name in zip(operator_ids, icon_names):
+                entry = (icon_name, subcollection)
                 existing = mapping.get(operator_id)
-                if existing is not None and existing != icon_name:
+                if existing is not None and existing != entry:
                     raise ValueError(
-                        f"{source_path} maps {operator_id} to both {existing} and {icon_name}."
+                        f"{source_path} maps {operator_id} to both {existing} and {entry}."
                     )
-                mapping[operator_id] = icon_name
+                mapping[operator_id] = entry
     return mapping
 
 
-def normalized_search_text(label: str, collection: str) -> str:
-    text = unicodedata.normalize("NFKC", f"{label} {collection}").casefold()
+def normalized_search_text(*parts: str) -> str:
+    text = unicodedata.normalize("NFKC", " ".join(parts)).casefold()
     return " ".join(text.split())
 
 
@@ -196,13 +225,17 @@ def records_for(source: IndexSource) -> list[dict[str, object]]:
     indexed_operator_ids: set[str] = set()
     used_icons: set[str] = set()
 
-    for source_path in sorted(source.color_sets.glob("*.py")):
-        tree = ast.parse(source_path.read_text(), filename=str(source_path))
+    trees = {
+        path: ast.parse(path.read_text(), filename=str(path))
+        for path in sorted(source.color_sets.glob("*.py"))
+    }
+    roots = top_level_collections(trees)
+    for source_path, tree in trees.items():
         registered = registered_class_names(tree)
-        collection = collection_name(tree, source_path)
-        icon_map = panel_icon_map(tree, source_path)
+        collection = collection_for_module(tree, source_path, roots)
+        color_map = panel_color_map(tree, source_path)
 
-        color_classes: dict[str, tuple[str, str, int]] = {}
+        color_classes: dict[str, tuple[str, str, int, str]] = {}
         for node in tree.body:
             if not isinstance(node, ast.ClassDef) or not inherits_blender_type(node, "Operator"):
                 continue
@@ -219,35 +252,41 @@ def records_for(source: IndexSource) -> list[dict[str, object]]:
             if operator_id in defined_operator_ids:
                 raise ValueError(f"Duplicate operator ID: {operator_id}")
             defined_operator_ids.add(operator_id)
-            color_classes[node.name] = (label.strip(), operator_id, hex_value)
+            code = assignment_value(node, "paint_code")
+            color_classes[node.name] = (label.strip(), operator_id, hex_value, str(code or ""))
 
         registered_colors = sorted(set(color_classes) & registered)
         if registered_colors and collection is None:
             raise ValueError(f"{source_path} has registered colors but no collection panel.")
 
         for class_name in registered_colors:
-            label, operator_id, hex_value = color_classes[class_name]
-            icon = icon_map.get(operator_id)
-            if icon is None:
+            assert collection is not None
+            label, operator_id, hex_value, code = color_classes[class_name]
+            if operator_id not in color_map:
                 raise ValueError(f"{source_path} has no panel icon mapping for {operator_id}.")
+            icon, subcollection = color_map[operator_id]
             if not (source.icons / f"{icon}.png").is_file():
                 raise ValueError(f"Missing icon for {operator_id}: {icon}.png")
             hue, saturation, value = hsv_from_hex(hex_value)
             record = {
                 "id": operator_id,
                 "source": source.source_id,
-                "collection_id": source_path.stem,
-                "collection_key": f"{source.source_id}:{source_path.stem}",
-                "collection_name": collection,
+                "collection_id": collection.identifier,
+                "collection_key": f"{source.source_id}:{collection.identifier}",
+                "collection_name": collection.name,
                 "label": label,
                 "hex": hex_value,
                 "hue": hue,
                 "saturation": saturation,
                 "value": value,
-                "search_text": normalized_search_text(label, collection),
+                "search_text": normalized_search_text(label, collection.name, subcollection, code),
                 "icon": icon,
                 "operator_id": operator_id,
             }
+            if subcollection:
+                record["subcollection"] = subcollection
+            if code:
+                record["paint_code"] = code
             records.append(record)
             indexed_operator_ids.add(operator_id)
             used_icons.add(icon)
@@ -299,6 +338,7 @@ def render_index(source: IndexSource, records: list[dict[str, object]]) -> str:
             f'"icon": {record["icon"]!r}',
             f'"operator_id": {record["operator_id"]!r}',
         ]
+        fields.extend(f'{key!r}: {record[key]!r}' for key in ("subcollection", "paint_code") if key in record)
         lines.append("    {" + ", ".join(fields) + "},")
     lines.extend((")", ""))
     return "\n".join(lines)

@@ -21,7 +21,7 @@ bl_info = {
     "name"       : "QMC (Quick Material Colors)",
     "description": "Sets the Base Color of a Material Shader",
     "author"     : "Don Schnitzius",
-    "version"    : (1, 19, 0),
+    "version"    : (1, 20, 0),
     "blender"    : (4, 5, 0),
     "location"   : "3D Viewport > Sidebar > MAT > Quick Material Colors",
     "warning"    : "",
@@ -92,6 +92,8 @@ def initialize_collection_filters(window_manager):
     current = {item.collection_key: item.selected for item in finder.collections}
     if [item.collection_key for item in finder.collections] == [key for key, _ in expected]:
         return
+    if "qmc:f58" in current:
+        current["qmc:ecc"] = current.get("qmc:ecc", False) or current["qmc:f58"]
     finder.collections.clear()
     for key, label in expected:
         item = finder.collections.add()
@@ -353,9 +355,14 @@ class QMCColorFinderPanel(bpy.types.Panel):
         layout.label(text=f"{page.total:,} {match_label}")
         for record in page.items:
             label = f'{record["label"]} · {record["collection_name"]}'
+            collection_path = record["collection_name"]
+            if subcollection := record.get("subcollection"):
+                collection_path += f' > {subcollection}'
+            paint_code = f'Paint code: {record["paint_code"]}\n' if "paint_code" in record else ""
             tooltip = (
                 f'{record["label"]}\n'
-                f'Collection: {record["collection_name"]}\n'
+                f'Collection: {collection_path}\n'
+                f'{paint_code}'
                 f'HEX: #{record["hex"]:06X}\n'
                 f'HSV: {record["hue"]:.1f}°, {record["saturation"]:.1f}%, {record["value"]:.1f}%'
             )
@@ -385,6 +392,30 @@ class QMCBrowseCollectionsPanel(bpy.types.Panel):
         pass
 
 
+class CollectionDivider:
+    bl_label = "Collection Divider"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Quick Tools"
+    bl_parent_id = QMCBrowseCollectionsPanel.bl_idname
+    bl_options = {'HIDE_HEADER'}
+
+    def draw(self, context):
+        self.layout.separator(type='LINE')
+
+
+class QMC_PT_DesignDivider(CollectionDivider, bpy.types.Panel):
+    bl_idname = "QMC_PT_DesignDivider"
+
+
+class QMC_PT_SystemsDivider(CollectionDivider, bpy.types.Panel):
+    bl_idname = "QMC_PT_SystemsDivider"
+
+
+class QMC_PT_IndustryDivider(CollectionDivider, bpy.types.Panel):
+    bl_idname = "QMC_PT_IndustryDivider"
+
+
 # IMPORT PANELS
 from .color_sets.qmc_select import *
 from .color_sets.ams_595a import *
@@ -392,11 +423,11 @@ from .color_sets.bclr import *
 from .color_sets.bsc import *
 from .color_sets.coco import *
 from .color_sets.ecc import *
-from .color_sets.f58 import *
 from .color_sets.ge import *
 from .color_sets.hg71 import *
 from .color_sets.mcm import *
 from .color_sets.moods import *
+from .color_sets.paint_coty import *
 from .color_sets.pcoy import *
 from .color_sets.ral import *
 from .color_sets.sw_ext import *
@@ -425,22 +456,25 @@ array_int = [
 classes = [
    *array_int,
    *array_qmc_select,
+   *array_pcoy,
+   *array_wgsn,
+   *array_paint_coty,
+   QMC_PT_DesignDivider,
    *array_ams,
-   *array_bclr,
    *array_bsc,
    *array_coco,
+   *array_ral,
+   QMC_PT_SystemsDivider,
    *array_ecc,
-   *array_f58,
    *array_ge,
+   QMC_PT_IndustryDivider,
+   *array_bclr,
    *array_hg71,
    *array_mcm,
    *array_moods,
-   *array_pcoy,
-   *array_ral,
    *array_sw_ext,
    *array_sw_int,
    *array_sw_ja,
-   *array_wgsn,
 ]
 
 
