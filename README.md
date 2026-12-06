@@ -9,7 +9,7 @@ Blender Add-on That Assign a Custom Color to a Material
 - Download the latest ZIP from **Releases**.
 - Install  via ``Edit > Preferences > Add-ons > Install…``.
 
-Once activated, a panel named **Quick Material Colors** will appear in the **MAT** tab in the 3D viewport sidebar.
+Once activated, the **Quick Material Colors** panel appears in the **Quick Tools** tab of the 3D viewport sidebar.
 
 ## Usage
 
@@ -18,7 +18,7 @@ Once activated, a panel named **Quick Material Colors** will appear in the **MAT
 - Narrow Finder results by hue or by selecting one or more collections.
 - Sort results by relevance, color name, or collection. Click **Show More** to display additional matches.
 - Click any Finder result to apply it. The Finder remains open so you can try other colors immediately.
-- Expand **Browse Collections** to use the original palette and sub-palette panels.
+- Expand **Browse Collections** to explore QMC's 17 collections, grouped by design colors, color systems, automotive and industrial colors, and architecture and interiors. QMC Plus adds **Don1138 Select** at the top.
 - Set the **Rename Material** checkbox to `True` to change the material or world name.
 - Set **Selected Nodes Only** to change compatible color inputs on selected shader nodes.
 - Set **Set Viewport Color** to update the material's viewport display color.
