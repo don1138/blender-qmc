@@ -197,7 +197,7 @@ class PaintCOTYPanel(bpy.types.Panel):
 
 class PaintCOTY2027Panel(bpy.types.Panel):
     bl_idname = "PAINT_COTY_2027_PT_Panel"
-    bl_label = "2027"
+    bl_label = "    2027"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
@@ -238,7 +238,7 @@ class PaintCOTY2027Panel(bpy.types.Panel):
 
 class PaintCOTYBehrPanel(bpy.types.Panel):
     bl_idname = "PAINT_COTY_BEHR_PT_Panel"
-    bl_label = "Behr"
+    bl_label = "    Behr"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

@@ -551,7 +551,7 @@ class QMCSelectPanel(bpy.types.Panel):
 
 class QMCSelectGeneralPanel(bpy.types.Panel):
     bl_idname = "QMC_SELECT_GENERAL_PT_Panel"
-    bl_label = "General"
+    bl_label = "    General"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
@@ -600,7 +600,7 @@ class QMCSelectGeneralPanel(bpy.types.Panel):
 
 class QMCSelectNeutralsPanel(bpy.types.Panel):
     bl_idname = "QMC_SELECT_NEUTRALS_PT_Panel"
-    bl_label = "Neutrals"
+    bl_label = "    Neutrals"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
@@ -635,7 +635,7 @@ class QMCSelectNeutralsPanel(bpy.types.Panel):
 
 class QMCSelectColorsFromNaturePanel(bpy.types.Panel):
     bl_idname = "QMC_SELECT_COLORS_FROM_NATURE_PT_Panel"
-    bl_label = "Colors from Nature"
+    bl_label = "    Colors from Nature"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
@@ -676,7 +676,7 @@ class QMCSelectColorsFromNaturePanel(bpy.types.Panel):
 
 class QMCSelectFunctionalColorsPanel(bpy.types.Panel):
     bl_idname = "QMC_SELECT_FUNCTIONAL_COLORS_PT_Panel"
-    bl_label = "Functional Colors"
+    bl_label = "    Functional Colors"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
@@ -707,7 +707,7 @@ class QMCSelectFunctionalColorsPanel(bpy.types.Panel):
 
 class QMCSelectPigmentsDyesPanel(bpy.types.Panel):
     bl_idname = "QMC_SELECT_PIGMENTS_DYES_PT_Panel"
-    bl_label = "Pigments & Dyes"
+    bl_label = "    Pigments & Dyes"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
@@ -770,7 +770,7 @@ class QMCSelectPigmentsDyesPanel(bpy.types.Panel):
 
 class QMCSelectResearchDiscoveryPanel(bpy.types.Panel):
     bl_idname = "QMC_SELECT_RESEARCH_DISCOVERY_PT_Panel"
-    bl_label = "Research & Discovery"
+    bl_label = "    Research & Discovery"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

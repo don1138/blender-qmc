@@ -381,7 +381,7 @@ class QMCColorFinderPanel(bpy.types.Panel):
 
 class QMCBrowseCollectionsPanel(bpy.types.Panel):
     bl_idname = "QMC_BROWSE_COLLECTIONS_PT_Panel"
-    bl_label = "Browse Collections"
+    bl_label = "Collections"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
