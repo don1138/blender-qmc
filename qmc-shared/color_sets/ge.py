@@ -6,32 +6,32 @@ from .color_functions import *
 # VINTAGE APPLIANCES
 
 class GECoppertoneA(bpy.types.Operator):
-    """General Electric Coppertone A"""
-    bl_label = "Coppertone A"
+    """General Electric Coppertone"""
+    bl_label = "Coppertone"
     bl_idname = 'color.ge_coppertone_a'
     def execute(self, context):
         set_base_color(0x995b51, self.bl_label)
         return {'FINISHED'}
 
 class GEDarkCoppertoneA(bpy.types.Operator):
-    """General Electric Dark Coppertone A"""
-    bl_label = "Dark Coppertone A"
+    """General Electric Coppertone Medium"""
+    bl_label = "Coppertone Medium"
     bl_idname = 'color.ge_dark_coppertone_a'
     def execute(self, context):
         set_base_color(0x683f36, self.bl_label)
         return {'FINISHED'}
 
 class GEDarkCoppertoneB(bpy.types.Operator):
-    """General Electric Dark Coppertone B"""
-    bl_label = "Dark Coppertone B"
+    """General Electric Coppertone Dark"""
+    bl_label = "Coppertone Dark"
     bl_idname = 'color.ge_dark_coppertone_b'
     def execute(self, context):
         set_base_color(0x462b29, self.bl_label)
         return {'FINISHED'}
 
 class GEAvacadoLight(bpy.types.Operator):
-    """General Electric Avocado Light"""
-    bl_label = "Avocado Light"
+    """General Electric Avocado"""
+    bl_label = "Avocado"
     bl_idname = 'color.ge_avacado_light'
     def execute(self, context):
         set_base_color(0x99915d, self.bl_label)
@@ -327,14 +327,16 @@ class GEPanel(bpy.types.Panel):
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, context):
+        # Follow the hue progression while keeping named variants adjacent.
         srow = self.layout.row()
         scol = srow.column(align=True)
         scol.scale_y = 1.25
-        scol.label(text="", icon_value=g.c_icons["ge_dark_coppertone_b"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["va_matadore_red"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_tomato_red"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_terra_cotta"].icon_id)
         scol.label(text="", icon_value=g.c_icons["ge_coppertone_a"].icon_id)
         scol.label(text="", icon_value=g.c_icons["ge_dark_coppertone_a"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["ge_dark_coppertone_b"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_poppy"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_aztec_copper"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_doeskin_dark"].icon_id)
@@ -349,11 +351,11 @@ class GEPanel(bpy.types.Panel):
         scol.label(text="", icon_value=g.c_icons["va_sheffield_gray"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_mustard_yellow"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_primrose_yellow"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["ge_avacado_dark"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["ge_avacado_light"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_tawny_gold"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_citron_yellow"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_canary_yellow"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["ge_avacado_light"].icon_id)
+        scol.label(text="", icon_value=g.c_icons["ge_avacado_dark"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_avocado_green"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_light_tahitian_green"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_green"].icon_id)
@@ -367,17 +369,17 @@ class GEPanel(bpy.types.Panel):
         scol.label(text="", icon_value=g.c_icons["va_slate_blue_dark"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_charcoal"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_lilac"].icon_id)
-        scol.label(text="", icon_value=g.c_icons["va_matadore_red"].icon_id)
         scol.label(text="", icon_value=g.c_icons["va_mayfair_pink"].icon_id)
 
         scol = srow.column(align=True)
         scol.scale_y = 1.25
         scol.scale_x = 3.0
-        scol.operator("color.ge_dark_coppertone_b", text="Dark Coppertone B")
+        scol.operator("color.va_matadore_red", text="Matadore Red")
         scol.operator("color.va_tomato_red", text="Tomato Red")
         scol.operator("color.va_terra_cotta", text="Terra Cotta")
-        scol.operator("color.ge_coppertone_a", text="Coppertone A")
-        scol.operator("color.ge_dark_coppertone_a", text="Dark Coppertone A")
+        scol.operator("color.ge_coppertone_a", text="Coppertone")
+        scol.operator("color.ge_dark_coppertone_a", text="Coppertone Medium")
+        scol.operator("color.ge_dark_coppertone_b", text="Coppertone Dark")
         scol.operator("color.va_poppy", text="Poppy")
         scol.operator("color.va_aztec_copper", text="Aztec Copper")
         scol.operator("color.va_doeskin_dark", text="Doeskin Dark")
@@ -392,11 +394,11 @@ class GEPanel(bpy.types.Panel):
         scol.operator("color.va_sheffield_gray", text="Sheffield Gray")
         scol.operator("color.va_mustard_yellow", text="Mustard Yellow")
         scol.operator("color.va_primrose_yellow", text="Primrose Yellow")
-        scol.operator("color.ge_avacado_dark", text="Avocado Dark")
-        scol.operator("color.ge_avacado_light", text="Avocado Light")
         scol.operator("color.va_tawny_gold", text="Tawny Gold")
         scol.operator("color.va_citron_yellow", text="Citron Yellow")
         scol.operator("color.va_canary_yellow", text="Canary Yellow")
+        scol.operator("color.ge_avacado_light", text="Avocado")
+        scol.operator("color.ge_avacado_dark", text="Avocado Dark")
         scol.operator("color.va_avocado_green", text="Avocado Green")
         scol.operator("color.va_light_tahitian_green", text="Light Tahitian Green")
         scol.operator("color.va_green", text="Green")
@@ -410,16 +412,16 @@ class GEPanel(bpy.types.Panel):
         scol.operator("color.va_slate_blue_dark", text="Slate Blue Dark")
         scol.operator("color.va_charcoal", text="Charcoal")
         scol.operator("color.va_lilac", text="Lilac")
-        scol.operator("color.va_matadore_red", text="Matadore Red")
         scol.operator("color.va_mayfair_pink", text="Mayfair Pink")
 
 array_ge = [
     GEPanel,
-    GEDarkCoppertoneB,
+    VintageAppliance_matadore_red,
     VintageAppliance_tomato_red,
     VintageAppliance_terra_cotta,
     GECoppertoneA,
     GEDarkCoppertoneA,
+    GEDarkCoppertoneB,
     VintageAppliance_poppy,
     VintageAppliance_aztec_copper,
     VintageAppliance_doeskin_dark,
@@ -434,11 +436,11 @@ array_ge = [
     VintageAppliance_sheffield_gray,
     VintageAppliance_mustard_yellow,
     VintageAppliance_primrose_yellow,
-    GEAvacadoDark,
-    GEAvacadoLight,
     VintageAppliance_tawny_gold,
     VintageAppliance_citron_yellow,
     VintageAppliance_canary_yellow,
+    GEAvacadoLight,
+    GEAvacadoDark,
     VintageAppliance_avocado_green,
     VintageAppliance_light_tahitian_green,
     VintageAppliance_green,
@@ -452,6 +454,5 @@ array_ge = [
     VintageAppliance_slate_blue_dark,
     VintageAppliance_charcoal,
     VintageAppliance_lilac,
-    VintageAppliance_matadore_red,
     VintageAppliance_mayfair_pink,
 ]

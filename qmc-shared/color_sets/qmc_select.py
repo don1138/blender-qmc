@@ -8,8 +8,8 @@ from .color_functions import *
 # QMC SELECT OPERATORS
 
 class INTERNATIONAL_ORANGE_ENGINEERING(bpy.types.Operator):
-    """International Orange Engineering"""
-    bl_label = "International Orange Engineering"
+    """International Orange (Engineering)"""
+    bl_label = "International Orange (Engineering)"
     bl_idname = 'color.international_orange_engineering'
     def execute(self, context):
         set_base_color(0xBA160C, self.bl_label)
@@ -48,8 +48,8 @@ class BEARS_EAR(bpy.types.Operator):
         return {'FINISHED'}
 
 class INTERNATIONAL_ORANGE_AEROSPACE(bpy.types.Operator):
-    """International Orange Aerospace"""
-    bl_label = "International Orange Aerospace"
+    """International Orange (Aerospace)"""
+    bl_label = "International Orange (Aerospace)"
     bl_idname = 'color.international_orange_aerospace'
     def execute(self, context):
         set_base_color(0xFF4F00, self.bl_label)
@@ -216,16 +216,16 @@ class MARRS_GREEN(bpy.types.Operator):
         return {'FINISHED'}
 
 class CERULEAN(bpy.types.Operator):
-    """Cerulean"""
-    bl_label = "Cerulean"
+    """Deep Sky Blue"""
+    bl_label = "Deep Sky Blue"
     bl_idname = 'color.cerulean'
     def execute(self, context):
         set_base_color(0x00BFFF, self.bl_label)
         return {'FINISHED'}
 
 class CERULEAN_GREEN(bpy.types.Operator):
-    """Cerulean Green"""
-    bl_label = "Cerulean Green"
+    """Cerulean"""
+    bl_label = "Cerulean"
     bl_idname = 'color.cerulean_green'
     def execute(self, context):
         set_base_color(0x007BA7, self.bl_label)
@@ -320,8 +320,8 @@ class AMETHYST(bpy.types.Operator):
         return {'FINISHED'}
 
 class LAVENDER_FLORAL(bpy.types.Operator):
-    """Lavender Floral"""
-    bl_label = "Lavender Floral"
+    """Lavender (Floral)"""
+    bl_label = "Lavender (Floral)"
     bl_idname = 'color.lavender_floral'
     def execute(self, context):
         set_base_color(0xB57EDC, self.bl_label)
@@ -590,8 +590,8 @@ class QMCSelectGeneralPanel(bpy.types.Panel):
         scol.operator("color.serpent_green", text="Serpent Green")
         scol.operator("color.celadon", text="Celadon")
         scol.operator("color.gaslight_green", text="Gaslight Green")
-        scol.operator("color.cerulean", text="Cerulean")
-        scol.operator("color.cerulean_green", text="Cerulean Green")
+        scol.operator("color.cerulean", text="Deep Sky Blue")
+        scol.operator("color.cerulean_green", text="Cerulean")
         scol.operator("color.glaucous", text="Glaucous")
         scol.operator("color.pigeon_blue", text="Pigeon Blue")
         scol.operator("color.deeply_uncomfortable", text="Deeply Uncomfortable")
@@ -668,7 +668,7 @@ class QMCSelectColorsFromNaturePanel(bpy.types.Panel):
         scol.operator("color.lavender", text="Lavender")
         scol.operator("color.periwinkle", text="Periwinkle")
         scol.operator("color.amethyst", text="Amethyst")
-        scol.operator("color.lavender_floral", text="Lavender Floral")
+        scol.operator("color.lavender_floral", text="Lavender (Floral)")
         scol.operator("color.wisteria", text="Wisteria")
         scol.operator("color.heliotrope", text="Heliotrope")
         scol.operator("color.aubergine", text="Aubergine")
@@ -698,8 +698,8 @@ class QMCSelectFunctionalColorsPanel(bpy.types.Panel):
         scol = srow.column(align=True)
         scol.scale_y = 1.25
         scol.scale_x = 3.0
-        scol.operator("color.international_orange_engineering", text="International Orange Engineering")
-        scol.operator("color.international_orange_aerospace", text="International Orange Aerospace")
+        scol.operator("color.international_orange_engineering", text="International Orange (Engineering)")
+        scol.operator("color.international_orange_aerospace", text="International Orange (Aerospace)")
         scol.operator("color.opaque_couche", text="Opaque Couché")
         scol.operator("color.feldgrau", text="Feldgrau")
         scol.operator("color.mountbatten_pink", text="Mountbatten Pink")
