@@ -79,11 +79,24 @@ def version_label():
 
 
 def collection_options():
-    options = {
-        (record["collection_key"], record["collection_name"])
+    operator_collections = {
+        record["operator_id"]: (
+            record["collection_key"],
+            record["collection_name"],
+        )
         for record in COLOR_RECORDS
     }
-    return sorted(options, key=lambda item: (item[1].casefold(), item[0]))
+
+    options = dict.fromkeys(
+        operator_collections[cls.bl_idname]
+        for cls in classes
+        if getattr(cls, "bl_idname", None) in operator_collections
+    )
+
+    for collection in operator_collections.values():
+        options.setdefault(collection, None)
+
+    return list(options)
 
 
 def initialize_collection_filters(window_manager):
@@ -153,9 +166,9 @@ class QMC_FINDER_SETTINGS(bpy.types.PropertyGroup):
     sort_mode: bpy.props.EnumProperty(
         name="Sort",
         items=(
-            ('RELEVANCE', "Relevance", "Rank text matches by relevance"),
-            ('ALPHABETICAL', "Alphabetical", "Sort by color name"),
-            ('COLLECTION', "Collection", "Group by collection, then color name"),
+            ('RELEVANCE', "Sort by Relevance", "Rank text matches by relevance"),
+            ('ALPHABETICAL', "Sort Alphabetically", "Sort by color name"),
+            ('COLLECTION', "Sort by Collection", "Group by collection, then color name"),
         ),
         default='ALPHABETICAL',
         update=update_finder_sort,
@@ -205,16 +218,17 @@ class QMCPanel(bpy.types.Panel):
             "wm.url_open", text="Wiki", icon='URL',
         ).url = "https://github.com/don1138/blender-qmc/wiki"
 
-        srow = layout.row()
+        box = layout.box()
+        box.scale_y = 1.25
+        srow = box.row()
         scol = srow.column(align=True)
-        scol.scale_y = 1.25
         scol.prop(active_bool, "active_node_more")
         scol.prop(more_bool, "rename_material_more")
         scol.prop(diffuse_bool, "diffuse_more")
         scol.prop(world_bool, "world_color_more")
 
         scol = srow.column(align=True)
-        scol.scale_y = 1.25
+        # scol.scale_y = 1.25
         scol.scale_x = 3.0
         scol.label(text="Selected Nodes Only")
         scol.label(text="Rename Material")
@@ -294,14 +308,18 @@ class QMC_OT_APPLY_INDEXED_COLOR(bpy.types.Operator):
 
 class QMCColorFinderPanel(bpy.types.Panel):
     bl_idname = "QMC_COLOR_FINDER_PT_Panel"
-    bl_label = "Color Finder"
+    bl_label = "Search Colors"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
     bl_parent_id = 'QMC_PT_Panel'
 
+    def draw_header(self, context):
+        self.layout.label(text="", icon='VIEWZOOM')
+
     def draw(self, context):
         layout = self.layout
+        layout.scale_y = 1.5
         finder = context.window_manager.qmc_finder
         initialize_collection_filters(context.window_manager)
 
@@ -319,19 +337,26 @@ class QMCColorFinderPanel(bpy.types.Panel):
             icon='TRIA_DOWN' if finder.descending else 'TRIA_UP',
         )
 
-        hue_row = layout.row(align=True)
-        hue_row.prop_enum(finder, "hue", 'ALL', text="All")
-        hue_row.prop_enum(finder, "hue", 'NEUTRAL', text="Neutral")
+        hue_header, hue_body = layout.panel(
+            "qmc_color_finder_hues",
+            default_closed=False,
+        )
+        hue_header.label(text="Filter by Hue")
 
-        hue_row = layout.row(align=True)
-        hue_row.prop_enum(finder, "hue", 'RED', text="Red")
-        hue_row.prop_enum(finder, "hue", 'YELLOW', text="Yellow")
-        hue_row.prop_enum(finder, "hue", 'GREEN', text="Green")
+        if hue_body is not None:
+            hue_row = hue_body.row(align=True)
+            hue_row.prop_enum(finder, "hue", 'ALL', text="All")
+            hue_row.prop_enum(finder, "hue", 'NEUTRAL', text="Neutral")
 
-        hue_row = layout.row(align=True)
-        hue_row.prop_enum(finder, "hue", 'CYAN', text="Cyan")
-        hue_row.prop_enum(finder, "hue", 'BLUE', text="Blue")
-        hue_row.prop_enum(finder, "hue", 'MAGENTA', text="Magenta")
+            hue_row = hue_body.row(align=True)
+            hue_row.prop_enum(finder, "hue", 'RED', text="Red")
+            hue_row.prop_enum(finder, "hue", 'YELLOW', text="Yellow")
+            hue_row.prop_enum(finder, "hue", 'GREEN', text="Green")
+
+            hue_row = hue_body.row(align=True)
+            hue_row.prop_enum(finder, "hue", 'CYAN', text="Cyan")
+            hue_row.prop_enum(finder, "hue", 'BLUE', text="Blue")
+            hue_row.prop_enum(finder, "hue", 'MAGENTA', text="Magenta")
 
         collection_header, collection_body = layout.panel(
             "qmc_color_finder_collections",
@@ -342,25 +367,33 @@ class QMCColorFinderPanel(bpy.types.Panel):
             controls = collection_body.row(align=True)
             select_all = controls.operator("qmc.set_collection_filters", text="All")
             select_all.selected = True
-            clear_all = controls.operator("qmc.set_collection_filters", text="Clear")
+            clear_all = controls.operator("qmc.set_collection_filters", text="None")
             clear_all.selected = False
+            checkboxes = collection_body.column(align=True)
+            checkboxes.scale_y = 0.8
+
             for item in finder.collections:
-                collection_body.prop(item, "selected", text=item.label)
+                checkboxes.prop(item, "selected", text=item.label)
 
         page = finder_page(finder)
+
+        box = layout.box()
+        box.scale_y = 0.67
+        status = box.row()
+        status.alignment = 'CENTER'
+
         if page.total == 0:
-            collections = selected_collection_keys(finder)
-            is_idle = not finder.query.strip() and finder.hue == ALL_HUES and collections is None
-            layout.label(
-                text="Enter a search or choose a filter" if is_idle else "No matching colors",
-                icon='INFO',
-            )
+            status.label(text=r"No results ¯\_(ツ)_/¯")
             return
 
         match_label = "match" if page.total == 1 else "matches"
-        layout.label(text=f"{page.total:,} {match_label}")
+        status.label(text=f"Showing {len(page.items):,} of {page.total:,} {match_label}")
+
+        results = layout.column(align=False)
+        results.scale_y = 1.0
+
         for record in page.items:
-            label = f'{record["label"]} · {record["collection_name"]}'
+            label = f'{record["label"]} » {record["collection_name"]}'
             collection_path = record["collection_name"]
             if subcollection := record.get("subcollection"):
                 collection_path += f' > {subcollection}'
@@ -372,10 +405,9 @@ class QMCColorFinderPanel(bpy.types.Panel):
                 f'HEX: #{record["hex"]:06X}\n'
                 f'HSV: {record["hue"]:.1f}°, {record["saturation"]:.1f}%, {record["value"]:.1f}%'
             )
-            operator = layout.operator(
+            operator = results.operator(
                 "qmc.apply_indexed_color",
-                text=label,
-                icon_value=g.c_icons[record["icon"]].icon_id,
+                text=label,icon_value=g.c_icons[record["icon"]].icon_id,
             )
             operator.hex_value = record["hex"]
             operator.color_label = record["label"]
@@ -387,12 +419,15 @@ class QMCColorFinderPanel(bpy.types.Panel):
 
 class QMCBrowseCollectionsPanel(bpy.types.Panel):
     bl_idname = "QMC_BROWSE_COLLECTIONS_PT_Panel"
-    bl_label = "Collections"
+    bl_label = "Browse Collections"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
     bl_parent_id = 'QMC_PT_Panel'
     bl_options = {'DEFAULT_CLOSED'}
+
+    def draw_header(self, context):
+        self.layout.label(text="", icon='COLOR')
 
     def draw(self, context):
         pass
