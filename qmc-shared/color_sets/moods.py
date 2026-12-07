@@ -202,7 +202,7 @@ class MoodsWhite01(bpy.types.Operator):
 # MOODS PANEL
 class MOODSPanel(bpy.types.Panel):
     bl_idname = "MOODS_PT_Panel"
-    bl_label = "Moods"
+    bl_label = "  Moods"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

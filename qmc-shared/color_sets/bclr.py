@@ -116,7 +116,7 @@ class BCLR_GreenSmoke(bpy.types.Operator):
 
 class BCLRPanel(bpy.types.Panel):
     bl_idname = "BCLR_PT_Panel"
-    bl_label = "Best Colors for Living Rooms"
+    bl_label = "  Best Colors for Living Rooms"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

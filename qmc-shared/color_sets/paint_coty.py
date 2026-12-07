@@ -185,7 +185,7 @@ class PaintCOTY_behr_2018_in_the_moment(bpy.types.Operator):
 
 class PaintCOTYPanel(bpy.types.Panel):
     bl_idname = "PAINT_COTY_PT_Panel"
-    bl_label = "Paint Colors of the Year"
+    bl_label = "  Paint Colors of the Year"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

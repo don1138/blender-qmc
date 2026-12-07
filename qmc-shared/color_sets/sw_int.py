@@ -178,7 +178,7 @@ class SMWestchesterGray(bpy.types.Operator):
 # SHERWIN WILLIAMS - INTERIOR PANEL
 class SMIPanel(bpy.types.Panel):
     bl_idname = "SMI_PT_Panel"
-    bl_label = "Suburban Modern Interior"
+    bl_label = "  Suburban Modern Interior"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

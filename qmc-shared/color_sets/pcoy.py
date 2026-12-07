@@ -494,7 +494,7 @@ class PMS18_1307(bpy.types.Operator):
 # PCOY PANEL
 class PMSPanel(bpy.types.Panel):
     bl_idname = "PMS_PT_Panel"
-    bl_label = "Pantone Color of the Year"
+    bl_label = "  Pantone Color of the Year"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

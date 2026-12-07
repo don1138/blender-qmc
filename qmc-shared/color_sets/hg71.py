@@ -298,7 +298,7 @@ class HG71AquamarineBlue(bpy.types.Operator):
 # House & Garden 1971 PANEL
 class HG71Panel(bpy.types.Panel):
     bl_idname = "HG71_PT_Panel"
-    bl_label = "House & Garden 1971"
+    bl_label = "  House & Garden 1971"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

@@ -1756,7 +1756,7 @@ class RAL9023(bpy.types.Operator):
 
 class RALPanel(bpy.types.Panel):
     bl_idname = "RAL_PT_Panel"
-    bl_label = "RAL Classic"
+    bl_label = "  RAL Classic"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

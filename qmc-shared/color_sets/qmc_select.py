@@ -539,7 +539,7 @@ class OPAQUE_COUCHE(bpy.types.Operator):
 
 class QMCSelectPanel(bpy.types.Panel):
     bl_idname = "QMC_SELECT_PT_Panel"
-    bl_label = "QMC Select"
+    bl_label = "  QMC Select"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

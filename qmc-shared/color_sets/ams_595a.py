@@ -5539,7 +5539,7 @@ class AMS38907(bpy.types.Operator):
 # AMS PANEL
 class AMSPanel(bpy.types.Panel):
     bl_idname = "AMS_PT_Panel"
-    bl_label = "AMS Standard 595A"
+    bl_label = "  AMS Standard 595A"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

@@ -199,6 +199,12 @@ class QMCPanel(bpy.types.Panel):
         diffuse_bool = context.scene.diffuse_bool
         world_bool = context.scene.world_bool
 
+        row = layout.row()
+        row.scale_y = 1.25
+        row.operator(
+            "wm.url_open", text="Wiki", icon='URL',
+        ).url = "https://github.com/don1138/blender-qmc/wiki"
+
         srow = layout.row()
         scol = srow.column(align=True)
         scol.scale_y = 1.25
@@ -214,10 +220,6 @@ class QMCPanel(bpy.types.Panel):
         scol.label(text="Rename Material")
         scol.label(text="Set Viewport Color")
         scol.label(text="Set World Background")
-
-        scol.operator(
-            "wm.url_open", text="Wiki", icon='URL',
-        ).url = "https://github.com/don1138/blender-qmc/wiki"
 
 
 class QMC_OT_CLEAR_SEARCH(bpy.types.Operator):

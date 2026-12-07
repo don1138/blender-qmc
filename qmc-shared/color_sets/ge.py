@@ -319,7 +319,7 @@ class VintageAppliance_charcoal(bpy.types.Operator):
 
 class GEPanel(bpy.types.Panel):
     bl_idname = "GE_PT_Panel"
-    bl_label = "Vintage Appliances"
+    bl_label = " Vintage Appliances"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

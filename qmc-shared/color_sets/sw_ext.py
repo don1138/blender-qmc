@@ -226,7 +226,7 @@ class SMRusticRed(bpy.types.Operator):
 # SHERWIN WILLIAMS - EXTERIOR PANEL
 class SMEPanel(bpy.types.Panel):
     bl_idname = "SME_PT_Panel"
-    bl_label = "Suburban Modern Exterior"
+    bl_label = "  Suburban Modern Exterior"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

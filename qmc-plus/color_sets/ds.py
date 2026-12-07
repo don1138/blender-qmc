@@ -122,7 +122,7 @@ class PMS_7499U(bpy.types.Operator):
 # DON1138 SELECT PANEL
 class DON1138Panel(bpy.types.Panel):
     bl_idname = "DON1138_PT_Panel"
-    bl_label = "Don1138 Select"
+    bl_label = "  Don1138 Select"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

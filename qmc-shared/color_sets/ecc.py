@@ -1182,7 +1182,7 @@ class BMW_Mintgrun(bpy.types.Operator):
 
 class ECCPanel(bpy.types.Panel):
     bl_idname = "ECC_PT_Panel"
-    bl_label = "Car Colors"
+    bl_label = " Car Colors"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

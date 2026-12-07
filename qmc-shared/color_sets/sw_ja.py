@@ -75,7 +75,7 @@ class JABluePeacock(bpy.types.Operator):
 
 class JAPanel(bpy.types.Panel):
     bl_idname = "JA_PT_Panel"
-    bl_label = "The Jazz Age"
+    bl_label = "  The Jazz Age"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

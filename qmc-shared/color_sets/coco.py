@@ -1661,7 +1661,7 @@ class COCO_Window_Other(bpy.types.Operator):
 # COCO PANEL
 class COCOPanel(bpy.types.Panel):
     bl_idname = "COCO_PT_Panel"
-    bl_label = "COCO Segmentation"
+    bl_label = "  COCO Segmentation"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

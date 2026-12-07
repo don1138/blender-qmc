@@ -743,7 +743,7 @@ class WGSN_OfflineBlue(bpy.types.Operator):
 
 class WGSNPanel(bpy.types.Panel):
     bl_idname = "WGSN_PT_Panel"
-    bl_label = "WGSN & Coloro Color Trends"
+    bl_label = "  WGSN & Coloro Color Trends"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"

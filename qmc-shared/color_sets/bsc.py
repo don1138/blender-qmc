@@ -3636,7 +3636,7 @@ class BS24_E_58_Purple(bpy.types.Operator):
 
 class BSCPanel(bpy.types.Panel):
     bl_idname = "BSC_PT_Panel"
-    bl_label = "British Standard"
+    bl_label = "  British Standard"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Quick Tools"
