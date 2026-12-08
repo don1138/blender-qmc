@@ -23,7 +23,7 @@ bl_info = {
     "author"     : "Don Schnitzius",
     "version"    : (1, 20, 0),
     "blender"    : (4, 5, 0),
-    "location"   : "3D Viewport > Sidebar > MAT > Quick Material Colors",
+    "location"   : "3D Viewport > Sidebar > Quick Tools > Quick Material Colors",
     "warning"    : "",
     "doc_url"    : "https://github.com/don1138/blender-qmc",
     "support"    : "COMMUNITY",
@@ -239,7 +239,7 @@ class QMCPanel(bpy.types.Panel):
 class QMC_OT_CLEAR_SEARCH(bpy.types.Operator):
     bl_idname = "qmc.clear_color_search"
     bl_label = "Clear Search"
-    bl_description = "Clear the Color Finder text search"
+    bl_description = "Clear the search text"
 
     def execute(self, context):
         context.window_manager.qmc_finder.query = ""

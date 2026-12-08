@@ -14,10 +14,10 @@ Once activated, the **Quick Material Colors** panel appears in the **Quick Tools
 ## Usage
 
 - Select an object in your view, and click one of the buttons to assign that color to it.
-- Use **Color Finder** to search all included colors by name, catalog code, or collection.
-- Narrow Finder results by hue or by selecting one or more collections.
+- Use **Search Colors** to find colors by name, catalog or paint code, collection, or subcollection.
+- Filter results by hue or collection.
 - Sort results by relevance, color name, or collection. Click **Show More** to display additional matches.
-- Click any Finder result to apply it. The Finder remains open so you can try other colors immediately.
+- Click a result to apply it. **Search Colors** stays open so you can try other colors.
 - Expand **Browse Collections** to explore QMC's 17 collections, grouped by design colors, color systems, automotive and industrial colors, and architecture and interiors. QMC Plus adds **Don1138 Select** at the top.
 - Set the **Rename Material** checkbox to `True` to change the material or world name.
 - Set **Selected Nodes Only** to change compatible color inputs on selected shader nodes.
@@ -44,7 +44,7 @@ The operation will fail if:
 - The active object has no material
 - The active material does not include a **Principled BSDF Shader** named `Principled BSDF` or a **Diffuse BSDF Shader** named `Diffuse BSDF`
 
-If the operation fails, set the **All Selected Nodes** checkbox to `True`, and manually select the shader nodes you want to change.
+To target specific shader nodes, select them and enable **Selected Nodes Only**.
 
 And if no `World` is set, changing the **World Background** will cause an error.
 
