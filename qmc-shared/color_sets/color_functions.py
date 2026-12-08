@@ -111,7 +111,7 @@ def set_selected_node_color(node, hex_value):
 # COLOR SWITCHER
 
 def set_base_color(hex_value, mat_name):
-    world_mode = bpy.context.scene.world_bool.world_color_more
+    world_mode = bpy.context.scene.qmc_world_bool.world_color_more
 
     if world_mode:
         world = bpy.context.scene.world
@@ -180,7 +180,7 @@ def set_material(material, hex_value, mat_name):
     energy_conservation_node = nodes.get(ENERGY_CONSERVATION)
     plaster = bpy.data.materials.get("QMM Plaster")
 
-    selected_nodes_only = bpy.context.scene.active_bool.active_node_more
+    selected_nodes_only = bpy.context.scene.qmc_active_bool.active_node_more
 
     if selected_nodes_only:
         changed = False
@@ -239,10 +239,10 @@ def set_bsdf(node, hex_value, material, mat_name):
 
 
 def set_dif_color(thing, hex_value):
-    if bpy.context.scene.diffuse_bool.diffuse_more:
+    if bpy.context.scene.qmc_diffuse_bool.diffuse_more:
         thing.diffuse_color = hex_to_rgb(hex_value)
 
 
 def set_mat_name(thing, mat_name):
-    if bpy.context.scene.more_bool.rename_material_more:
+    if bpy.context.scene.qmc_more_bool.rename_material_more:
         thing.name = mat_name

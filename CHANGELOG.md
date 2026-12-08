@@ -10,14 +10,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added 10 colors to **QMC Select**, four BMW colors to **Car Colors**, 21 **Paint Colors of the Year**, and 33 **Vintage Appliances** colors.
 - Added **Paint Colors of the Year** with a 2027 palette and a Behr retrospective from 2018 through 2027.
-- Added a **Wiki** button below the settings in the **Quick Material Colors** panel.
 
 ### Changed
 
-- Grouped the sidebar **Collections** with three dividers. **Don1138 Select** comes first in QMC Plus.
+- Redesigned the **Quick Material Colors** sidebar.
+  - Added a full-width **Wiki** button above the settings and grouped the four checkboxes in one box.
+  - Renamed **Color Finder** to **Search Colors**. Made hue filters collapsible and ordered collection filters to match **Browse Collections**.
+  - Added search by subcollection name and paint code. The results show how many matches are displayed out of the total. Tooltips include the collection path and paint code where available.
+  - Grouped collections with dividers and indented subcollection names. **Don1138 Select** appears first in QMC Plus.
 - Organized **QMC Select** into six subcollections. Sorted **Neutrals** from light to dark and the chromatic palettes by hue.
-- Renamed **Exotic Car Colors** to **Car Colors** and moved **Ford 1958** alongside the other automotive subcollections.
-- Replaced **General Electric** with **Vintage Appliances**, a palette of 39 colors that includes six retained General Electric colors. The palette follows hue order and places related shades such as Coppertone and Avocado next to each other.
+- Renamed **Exotic Car Colors** to **Car Colors** and moved **Ford 1958** into it as a subcollection.
+- Replaced **General Electric** with **Vintage Appliances**, a 39-color collection that retains six General Electric colors. Grouped related shades such as Coppertone and Avocado.
 - Clarified color labels in **QMC Select** and **Vintage Appliances**.
 
 ### Removed
@@ -26,7 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- Corrected the spelling of **Avocado** and **Avocado Dark** in the palette and Color Finder.
+- Corrected the spelling of **Avocado** and **Avocado Dark** in the palette and **Search Colors**.
+- Fixed a conflict that caused QMC and QMM to share the **Set Viewport Color** checkbox and caused QMC to lose access to it when QMM was disabled.
 
 ## [1.19.0] - 2026-12-01
 

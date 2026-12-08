@@ -207,10 +207,10 @@ class QMCPanel(bpy.types.Panel):
 
     def draw(self, context):
         layout = self.layout
-        active_bool = context.scene.active_bool
-        more_bool = context.scene.more_bool
-        diffuse_bool = context.scene.diffuse_bool
-        world_bool = context.scene.world_bool
+        active_bool = context.scene.qmc_active_bool
+        more_bool = context.scene.qmc_more_bool
+        diffuse_bool = context.scene.qmc_diffuse_bool
+        world_bool = context.scene.qmc_world_bool
 
         row = layout.row()
         row.scale_y = 1.25
@@ -519,6 +519,39 @@ classes = [
 ]
 
 
+_SCENE_SETTINGS = (
+    "qmc_active_bool",
+    "qmc_more_bool",
+    "qmc_diffuse_bool",
+    "qmc_world_bool",
+)
+
+# QMM used the same diffuse_bool field, so its saved value has no clear owner.
+_LEGACY_SCENE_SETTINGS = (
+    ("active_bool", "active_node_more"),
+    ("more_bool", "rename_material_more"),
+    ("world_bool", "world_color_more"),
+)
+
+
+@bpy.app.handlers.persistent
+def _migrate_scene_settings(_unused=None):
+    for scene in getattr(bpy.data, "scenes", ()):
+        if scene.library is not None:
+            continue
+        for old_name, field in _LEGACY_SCENE_SETTINGS:
+            new_name = "qmc_" + old_name
+            old_values = scene.get(old_name)
+            if not hasattr(old_values, "get"):
+                continue
+            new_values = scene.get(new_name)
+            if new_values is not None and field in new_values:
+                continue
+            value = old_values.get(field)
+            if isinstance(value, (bool, int)):
+                setattr(getattr(scene, new_name), field, bool(value))
+
+
 def register():
     # LOAD CUSTOM ICONS
     if g.c_icons is None:
@@ -552,19 +585,29 @@ def register():
             cls.bl_parent_id = QMCBrowseCollectionsPanel.bl_idname
 
     # Register classes
-    bpy_types_scene_properties = ["active_bool", "more_bool", "diffuse_bool", "world_bool"]
-
     for cls in classes:
         bpy.utils.register_class(cls)
     
-    for prop in bpy_types_scene_properties:
+    for prop in _SCENE_SETTINGS:
         setattr(bpy.types.Scene, prop, bpy.props.PointerProperty(type=QMC_SETTINGS))
 
     bpy.types.WindowManager.qmc_finder = bpy.props.PointerProperty(type=QMC_FINDER_SETTINGS)
     initialize_collection_filters(bpy.context.window_manager)
+    # Add-on registration can run with restricted access to bpy.data.
+    if hasattr(bpy.data, "scenes"):
+        _migrate_scene_settings()
+    elif not bpy.app.timers.is_registered(_migrate_scene_settings):
+        bpy.app.timers.register(_migrate_scene_settings)
+    if _migrate_scene_settings not in bpy.app.handlers.load_post:
+        bpy.app.handlers.load_post.append(_migrate_scene_settings)
 
 
 def unregister():
+    if bpy.app.timers.is_registered(_migrate_scene_settings):
+        bpy.app.timers.unregister(_migrate_scene_settings)
+    if _migrate_scene_settings in bpy.app.handlers.load_post:
+        bpy.app.handlers.load_post.remove(_migrate_scene_settings)
+
     if g.c_icons is not None:
         try:
             bpy.utils.previews.remove(g.c_icons)
@@ -574,12 +617,10 @@ def unregister():
         finally:
             g.c_icons = None
 
-    bpy_types_scene_properties = ["active_bool", "more_bool", "diffuse_bool", "world_bool"]
-
     if hasattr(bpy.types.WindowManager, "qmc_finder"):
         del bpy.types.WindowManager.qmc_finder
     
-    for prop in bpy_types_scene_properties:
+    for prop in _SCENE_SETTINGS:
         if hasattr(bpy.types.Scene, prop):
             delattr(bpy.types.Scene, prop)
         
